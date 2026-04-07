@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Match Outcome Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Premier League Model UI</p>
+      <h1>Match Outcome Predictor</h1>
+      <p class="subtitle">Enter feature values and get instant predictions from your trained models.</p>
+    </header>
+
+    <section class="panel top-controls">
+      <div class="control-group">
+        <label for="homeTeam">Home Team</label>
+        <input id="homeTeam" type="text" value="Home Team" />
+      </div>
+      <div class="control-group">
+        <label for="awayTeam">Away Team</label>
+        <input id="awayTeam" type="text" value="Away Team" />
+      </div>
+      <div class="control-group">
+        <label for="modelSelect">Model</label>
+        <select id="modelSelect"></select>
+      </div>
+      <div class="button-row">
+        <button id="balancedPresetBtn" type="button" class="secondary">Balanced Preset</button>
+        <button id="predictBtn" type="button" class="primary">Predict Outcome</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Model Features</h2>
+      <p class="hint">All values are numeric. Unknown features default to <strong>0</strong>.</p>
+      <div id="featuresGrid" class="features-grid"></div>
+    </section>
+
+    <section class="panel result-panel">
+      <h2>Prediction</h2>
+      <div id="resultText" class="result-text">Run a prediction to see the result.</div>
+      <div id="confidenceText" class="confidence"></div>
+      <div id="probabilities" class="prob-list"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

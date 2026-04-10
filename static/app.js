@@ -3,8 +3,13 @@ const predictBtn = document.getElementById('predictBtn');
 const resultText = document.getElementById('resultText');
 const confidenceText = document.getElementById('confidenceText');
 const probabilitiesBox = document.getElementById('probabilities');
+const scoreResultText = document.getElementById('scoreResultText');
 const homeTeamInput = document.getElementById('homeTeam');
 const awayTeamInput = document.getElementById('awayTeam');
+const playerNameInput = document.getElementById('playerName');
+const playerTeamInput = document.getElementById('playerTeam');
+const opponentTeamInput = document.getElementById('opponentTeam');
+const predictScoreBtn = document.getElementById('predictScoreBtn');
 
 let featureNames = [];
 
@@ -96,6 +101,35 @@ async function predict() {
   renderProbabilities(data.class_probabilities);
 }
 
+async function predictExactScore() {
+  const playerName = playerNameInput.value.trim();
+  const playerTeam = playerTeamInput.value.trim();
+  const opponentTeam = opponentTeamInput.value.trim();
+
+  if (!playerName || !playerTeam || !opponentTeam) {
+    throw new Error('Please enter player name, player team, and opponent team.');
+  }
+
+  const response = await fetch('/api/predict-score', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      player_name: playerName,
+      team_name: playerTeam,
+      opponent_name: opponentTeam,
+    }),
+  });
+
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(data.error || 'Score prediction failed.');
+  }
+
+  scoreResultText.textContent =
+    `Predicted score (${data.team} vs ${data.opponent}): ${data.team_goals}-${data.opponent_goals}` +
+    ` (xG: ${Number(data.expected_team_goals).toFixed(2)} - ${Number(data.expected_opponent_goals).toFixed(2)})`;
+}
+
 predictBtn.addEventListener('click', async () => {
   resultText.textContent = 'Predicting...';
   confidenceText.textContent = '';
@@ -105,6 +139,15 @@ predictBtn.addEventListener('click', async () => {
   } catch (error) {
     resultText.textContent = 'Prediction error';
     confidenceText.textContent = error.message;
+  }
+});
+
+predictScoreBtn.addEventListener('click', async () => {
+  scoreResultText.textContent = 'Predicting exact score...';
+  try {
+    await predictExactScore();
+  } catch (error) {
+    scoreResultText.textContent = `Score prediction error: ${error.message}`;
   }
 });
 

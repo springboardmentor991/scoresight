@@ -38,11 +38,30 @@
       </div>
     </section>
 
+    <section class="panel score-controls">
+      <div class="control-group">
+        <label for="playerName">Player Name</label>
+        <input id="playerName" type="text" placeholder="e.g., Erling Haaland" />
+      </div>
+      <div class="control-group">
+        <label for="playerTeam">Player Team</label>
+        <input id="playerTeam" type="text" placeholder="e.g., Manchester City" />
+      </div>
+      <div class="control-group">
+        <label for="opponentTeam">Opponent Team</label>
+        <input id="opponentTeam" type="text" placeholder="e.g., Arsenal" />
+      </div>
+      <div class="button-row">
+        <button id="predictScoreBtn" type="button" class="secondary">Predict Exact Score</button>
+      </div>
+    </section>
+
     <section class="panel result-panel">
       <h2>Prediction</h2>
       <div id="resultText" class="result-text">Run a prediction to see the result.</div>
       <div id="confidenceText" class="confidence"></div>
       <div id="probabilities" class="prob-list"></div>
+      <div id="scoreResultText" class="confidence"></div>
     </section>
   </main>
 

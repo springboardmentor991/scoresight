@@ -1,7 +1,5 @@
-const featuresGrid = document.getElementById('featuresGrid');
 const modelSelect = document.getElementById('modelSelect');
 const predictBtn = document.getElementById('predictBtn');
-const balancedPresetBtn = document.getElementById('balancedPresetBtn');
 const resultText = document.getElementById('resultText');
 const confidenceText = document.getElementById('confidenceText');
 const probabilitiesBox = document.getElementById('probabilities');
@@ -10,52 +8,28 @@ const awayTeamInput = document.getElementById('awayTeam');
 
 let featureNames = [];
 
-function createFeatureInput(name) {
-  const wrapper = document.createElement('label');
-  wrapper.className = 'feature-field';
-
-  const caption = document.createElement('span');
-  caption.textContent = name;
-
-  const input = document.createElement('input');
-  input.type = 'number';
-  input.step = 'any';
-  input.value = '0';
-  input.dataset.feature = name;
-
-  wrapper.appendChild(caption);
-  wrapper.appendChild(input);
-  return wrapper;
-}
-
 function getFeatureValues() {
   const values = {};
-  for (const input of featuresGrid.querySelectorAll('input[data-feature]')) {
-    values[input.dataset.feature] = Number(input.value || 0);
-  }
-  return values;
-}
-
-function applyBalancedPreset() {
-  for (const input of featuresGrid.querySelectorAll('input[data-feature]')) {
-    const feature = input.dataset.feature;
+  for (const feature of featureNames) {
+    // Keep sensible baseline ratings without exposing raw model features in UI.
     if (feature === 'Home_Elo' || feature === 'Away_Elo') {
-      input.value = '1500';
+      values[feature] = 1500;
       continue;
     }
 
     if (feature.includes('Close')) {
-      input.value = '15';
+      values[feature] = 15;
       continue;
     }
 
     if (feature.includes('WinRate') || feature.includes('Rate')) {
-      input.value = '0.33';
+      values[feature] = 0.33;
       continue;
     }
 
-    input.value = '0';
+    values[feature] = 0;
   }
+  return values;
 }
 
 function renderProbabilities(probabilities) {
@@ -91,13 +65,6 @@ async function loadMeta() {
     option.textContent = modelName;
     modelSelect.appendChild(option);
   }
-
-  featuresGrid.innerHTML = '';
-  for (const name of featureNames) {
-    featuresGrid.appendChild(createFeatureInput(name));
-  }
-
-  applyBalancedPreset();
 }
 
 async function predict() {
@@ -139,10 +106,6 @@ predictBtn.addEventListener('click', async () => {
     resultText.textContent = 'Prediction error';
     confidenceText.textContent = error.message;
   }
-});
-
-balancedPresetBtn.addEventListener('click', () => {
-  applyBalancedPreset();
 });
 
 loadMeta().catch((error) => {
